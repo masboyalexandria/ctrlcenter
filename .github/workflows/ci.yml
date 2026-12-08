@@ -78,6 +78,13 @@ jobs:
       - run: npm run build
         working-directory: site
 
+      # The built pages the way the app's smoke check treats its own: axe in
+      # both color schemes, and no sideways scroll at a phone's width (#887).
+      - run: npx playwright-core install --with-deps chromium
+        working-directory: site
+      - run: npm run check:a11y
+        working-directory: site
+
   # CLAUDE.md's commit rules (#809): a changelog line with each change to the
   # app, and one closing keyword per issue. The commit-msg hook checks them
   # first; this checks what arrives, an outside pull request's included.
