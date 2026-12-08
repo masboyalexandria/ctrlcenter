@@ -190,6 +190,11 @@ here.
 - **The admin's menus stay on a phone's screen.** The last rows' ⋯ menu ended
   under the bottom bar, with **Delete** out of reach, and **Add widget** ran
   off the left of the screen. (#846)
+- **The documentation site's search button names itself the way it reads.**
+  A screen reader heard "Search" while the button showed "Search Ctrl K",
+  which voice control couldn't match; the name is the visible words now, and
+  CI checks every documentation page with axe in both color schemes so it
+  stays that way. (#887)
 
 ## [3.6.0] - 2026-12-06
 

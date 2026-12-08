@@ -10,6 +10,7 @@
     "generate": "node scripts/generate.mjs",
     "dev": "node scripts/generate.mjs && ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "node scripts/generate.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-links.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
   "dependencies": {
@@ -17,5 +18,9 @@
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.14",
     "vite": "^8.4.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2"
   }
 }

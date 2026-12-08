@@ -8,10 +8,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <docs-search data-base={base}>
-  <button class="open" type="button" aria-haspopup="dialog" aria-label="Search" aria-keyshortcuts="Control+K">
+  <button class="open" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
     <Icon name="magnifier" />
-    <span class="label" aria-hidden="true">Search</span>
-    <kbd class="keys" aria-hidden="true">Ctrl K</kbd>
+    <span class="label">Search</span>
+    <kbd class="keys">Ctrl K</kbd>
   </button>
   <dialog aria-label="Search the docs">
     <form method="dialog">
@@ -152,7 +152,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     font-size: var(--sl-text-xl);
     cursor: pointer;
   }
-  .label,
+  /* The button's name is its visible words ("Search Ctrl K"), so the label
+     stays in the accessibility tree at every width: on a phone it is hidden
+     from sight, not from a screen reader (#887). */
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .keys {
     display: none;
   }
@@ -173,7 +183,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       color: var(--sl-color-white);
     }
     .label {
-      display: block;
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
     }
     .keys {
       display: block;

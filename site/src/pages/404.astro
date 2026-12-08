@@ -1,0 +1,28 @@
+---
+// The not-found page. Starlight's own 404 route is disabled in
+// astro.config.mjs: a 404 entry in the docs collection made the build warn
+// that /404 from /[...slug] conflicts with the /404 route (#887).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Page not found",
+    description: "There's no page at this address.",
+    tableOfContents: false,
+    editUrl: false,
+    prev: false,
+    next: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+>
+  <p>There's no page at this address. It may have moved: look for it in the menu, or search with <kbd>Ctrl K</kbd>.</p>
+  <ul>
+    <li><a href={base}>Start at the front page</a></li>
+    <li><a href={`${base}start/install/`}>Install CtrlCenter</a></li>
+    <li><a href={`${base}integrations/`}>All integrations</a></li>
+    <li><a href={`${base}start/troubleshooting/`}>Troubleshooting</a></li>
+  </ul>
+</StarlightPage>
